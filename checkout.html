@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Culinary Canvas | Secure Checkout</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/src/style.css" />
+    <style>
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 3rem;
+            align-items: start;
+            padding: 2rem;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+        }
+
+        .step-number {
+            background: var(--accent-gold);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-family: var(--font-body);
+        }
+
+        .step-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-method {
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .payment-method.active,
+        .payment-method:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            background-color: var(--bg-color);
+        }
+
+        .payment-method i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Summary Sidebar specialized styling */
+        .summary-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            position: sticky;
+            top: 100px;
+        }
+
+        .promo-box {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .promo-box input {
+            flex: 1;
+        }
+
+        .promo-box button {
+            background: #e0e0e0;
+            color: var(--text-dark);
+            border: none;
+            padding: 0 1rem;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <div class="container" style="padding-top: 2rem; padding-bottom: 0;">
+        <h1 style="font-family:var(--font-heading); font-size:2.5rem; margin-bottom:0.5rem;">Secure Checkout</h1>
+        <p style="color:var(--text-light); margin-bottom:2rem;">Complete your order to experience exceptional dining.
+        </p>
+    </div>
+
+    <main class="container checkout-container">
+
+        <!-- Left Side: Checkout Flow -->
+        <div class="checkout-flow">
+
+            <!-- Step 1 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-title">
+                        <div class="step-number">1</div> Delivery Address
+                    </div>
+                    <a href="#" style="color:var(--accent-gold); font-size:0.9rem;">Edit</a>
+                </div>
+                <div class="step-body" style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+                    <div>
+                        <div class="form-group">
+                            <label>Street Address</label>
+                            <input type="text" class="form-control" value="123 Gourmet Avenue, Suite 404">
+                        </div>
+                        <div style="display:flex; gap:1rem;">
+                            <div class="form-group" style="flex:1">
+                                <label>City</label>
+                                <input type="text" class="form-control" value="New York">
+                            </div>
+                            <div class="form-group" style="flex:1">
+                                <label>Zip Code</label>
+                                <input type="text" class="form-control" value="10001">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Delivery Instructions</label>
+                            <textarea class="form-control" placeholder="Gate code, floor number, etc."
+                                style="height:80px; resize:none;"></textarea>
+                        </div>
+                    </div>
+                    <div
+                        style="background:#f5f5f5; border-radius:8px; display:flex; align-items:center; justify-content:center; min-height:200px;">
+                        <!-- Map placeholder -->
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&auto=format&fit=crop&q=60"
+                            alt="Map"
+                            style="width:100%; height:100%; object-fit:cover; border-radius:8px; opacity: 0.8;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-title">
+                        <div class="step-number">2</div> Delivery Time
+                    </div>
+                </div>
+                <div class="step-body" style="display:flex; gap:1rem;">
+                    <label
+                        style="flex:1; border:1px solid var(--accent-gold); border-radius:8px; padding:1.5rem; display:flex; align-items:center; justify-content:space-between; background:var(--bg-color);">
+                        <div style="display:flex; align-items:center; gap:1rem;">
+                            <input type="radio" name="time" checked style="accent-color:var(--accent-gold);">
+                            <div>
+                                <div style="font-weight:500;">ASAP Delivery</div>
+                                <div style="font-size:0.8rem; color:var(--text-light);">Est. 35-45 mins</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-truck" style="color:var(--accent-gold)"></i>
+                    </label>
+                    <label
+                        style="flex:1; border:1px solid var(--border-light); border-radius:8px; padding:1.5rem; display:flex; align-items:center; justify-content:space-between;">
+                        <div style="display:flex; align-items:center; gap:1rem;">
+                            <input type="radio" name="time" style="accent-color:var(--accent-gold);">
+                            <div>
+                                <div style="font-weight:500;">Schedule for Later</div>
+                                <div style="font-size:0.8rem; color:var(--text-light);">Choose a time</div>
+                            </div>
+                        </div>
+                        <i class="fa-regular fa-clock" style="color:var(--text-light)"></i>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-title">
+                        <div class="step-number">3</div> Payment Method
+                    </div>
+                </div>
+                <div class="step-body">
+                    <div class="payment-methods">
+                        <div class="payment-method active">
+                            <i class="fa-regular fa-credit-card"></i>
+                            <div style="font-size:0.9rem; font-weight:500;">Credit Card</div>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fa-brands fa-apple"></i>
+                            <div style="font-size:0.9rem; font-weight:500;">Apple Pay</div>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fa-solid fa-money-bill"></i>
+                            <div style="font-size:0.9rem; font-weight:500;">Cash</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <div style="position:relative;">
+                            <i class="fa-regular fa-credit-card"
+                                style="position:absolute; left:1rem; top:50%; transform:translateY(-50%); color:var(--text-light);"></i>
+                            <input type="text" class="form-control" placeholder="0000 0000 0000 0000"
+                                style="padding-left:2.5rem;">
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:1rem;">
+                        <div class="form-group" style="flex:1">
+                            <label>Expiry Date</label>
+                            <input type="text" class="form-control" placeholder="MM / YY">
+                        </div>
+                        <div class="form-group" style="flex:1">
+                            <label>CVC</label>
+                            <input type="text" class="form-control" placeholder="123">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 2rem;">
+                        <label>Cardholder Name</label>
+                        <input type="text" class="form-control" placeholder="Name on card">
+                    </div>
+
+                    <label
+                        style="display:flex; align-items:center; gap:0.5rem; font-size:0.9rem; color:var(--text-light);">
+                        <input type="checkbox"> Save card securely for future orders
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Order Summary -->
+        <div class="summary-card">
+            <h3 style="font-family:var(--font-heading); font-size:1.3rem; margin-bottom:0.2rem;">Order Summary</h3>
+            <p
+                style="color:var(--text-light); font-size:0.85rem; margin-bottom:1.5rem; border-bottom:1px solid var(--border-light); padding-bottom:1rem;">
+                From The Culinary Canvas</p>
+
+            <div id="checkout-cart-items"
+                style="max-height: 300px; overflow-y:auto; border-bottom:1px solid var(--border-light); padding-bottom:1rem; margin-bottom:1rem;">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div class="promo-box">
+                <input type="text" class="form-control" placeholder="Promo code">
+                <button>Apply</button>
+            </div>
+
+            <div class="summary-line">
+                <span style="color:var(--text-light);">Subtotal</span>
+                <span id="checkout-subtotal">$0.00</span>
+            </div>
+            <div class="summary-line">
+                <span style="color:var(--text-light);">Delivery Fee</span>
+                <span>$5.99</span>
+            </div>
+            <div class="summary-line"
+                style="border-bottom:1px solid var(--border-light); padding-bottom:1.5rem; margin-bottom:1.5rem;">
+                <span style="color:var(--text-light);">Taxes & Fees</span>
+                <span>$8.50</span>
+            </div>
+
+            <div class="summary-line" style="font-size:1.2rem; align-items:center; margin-bottom:1.5rem;">
+                <span style="font-weight:600;">Total</span>
+                <span id="checkout-total"
+                    style="color:var(--accent-gold); font-family:var(--font-heading); font-size:1.5rem;">$0.00</span>
+            </div>
+
+            <button id="place-order-btn" class="btn-primary"
+                style="width:100%; display:flex; justify-content:space-between; margin-bottom:1rem;">
+                <span>Place Order</span>
+                <span id="btn-total">$0.00</span>
+            </button>
+            <p style="text-align:center; font-size:0.75rem; color:var(--text-light);">
+                <i class="fa-solid fa-lock" style="margin-right:0.3rem;"></i> Secure 256-bit SSL encrypted payment
+            </p>
+        </div>
+
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

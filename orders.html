@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Culinary Canvas | Account Orders</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/src/style.css" />
+    <style>
+        .account-container {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 3rem;
+            align-items: start;
+            padding-top: 2rem;
+        }
+
+        /* Status Banner */
+        .status-banner {
+            background: #fdfaf3;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .status-icon {
+            background: #d8c39e;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        /* Sidebar Nav */
+        .account-nav ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .account-nav a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: var(--text-light);
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .account-nav a.active {
+            color: var(--accent-gold);
+            background: #fcfcfc;
+            border-left: 3px solid var(--accent-gold);
+            font-weight: 500;
+        }
+
+        /* Orders Card */
+        .order-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 1rem;
+        }
+
+        .order-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: #e6f4ea;
+            color: #1e8e3e;
+            margin-left: 0.5rem;
+        }
+
+        .order-items {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .order-item-img {
+            width: 120px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .order-item-list ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body class="orders-page" style="display:flex; flex-direction:column; min-height:100vh;">
+    <!-- Header Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <div class="container" style="flex:1; padding-top: 2rem;">
+
+        <div style="margin-bottom: 2rem;">
+            <h1 style="font-family:var(--font-heading); font-size:2.5rem; margin-bottom:0.5rem;">Welcome back, Alexander
+            </h1>
+            <p style="color:var(--text-light);">Manage your dining experiences and account details.</p>
+        </div>
+
+        <!-- Latest Order Tracking -->
+        <div class="status-banner" id="latest-order-banner" style="display:none;">
+            <div style="display:flex; align-items:center;">
+                <div class="status-icon"><i class="fa-solid fa-motorcycle"></i></div>
+                <div>
+                    <h3 style="font-family:var(--font-heading); font-size:1.3rem;">Order <span
+                            id="banner-id">#2938</span> is on the way</h3>
+                    <p style="color:var(--text-light); font-size:0.9rem;">Estimated delivery: <span
+                            style="font-weight:600; color:#d88b2c;">7:45 PM</span> • <span
+                            id="banner-items-count">2</span> items</p>
+                </div>
+            </div>
+            <button class="btn-primary"
+                style="background:#bfaa7d; border-radius:4px; padding:0.6rem 1.2rem; font-size:0.85rem; font-weight:600;">TRACK
+                LIVE ORDER <i class="fa-solid fa-arrow-right" style="margin-left:0.5rem;"></i></button>
+        </div>
+
+        <main class="account-container">
+            <!-- Sidebar -->
+            <aside class="account-nav">
+                <ul>
+                    <li><a href="#"><i class="fa-regular fa-user" style="width:20px;"></i> Profile</a></li>
+                    <li><a href="#" class="active"><i class="fa-solid fa-clock-rotate-left" style="width:20px;"></i>
+                            Order History</a></li>
+                    <li><a href="#"><i class="fa-solid fa-location-dot" style="width:20px;"></i> Saved Addresses</a>
+                    </li>
+                    <li><a href="#"><i class="fa-regular fa-credit-card" style="width:20px;"></i> Payment Methods</a>
+                    </li>
+                    <li style="margin-top:2rem;"><a href="#"><i class="fa-solid fa-arrow-right-from-bracket"
+                                style="width:20px;"></i> Sign Out</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content -->
+            <section>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                    <h2 class="section-title" style="margin-bottom:0; text-transform:none;">Recent Orders</h2>
+                    <select
+                        style="padding:0.5rem 1rem; border:1px solid var(--border-light); border-radius:8px; outline:none; font-family:var(--font-body); color:var(--text-dark);">
+                        <option>Last 30 Days</option>
+                        <option>Last 3 Months</option>
+                        <option>2025</option>
+                    </select>
+                </div>
+
+                <div id="orders-list">
+                    <!-- Iterated by JS -->
+                </div>
+
+                <!-- Pagination -->
+                <div style="display:flex; justify-content:center; gap:0.5rem; margin-top:2rem;">
+                    <button
+                        style="border:1px solid var(--border-light); background:white; padding:0.5rem 0.8rem; border-radius:4px;"><i
+                            class="fa-solid fa-chevron-left"></i></button>
+                    <button
+                        style="border:1px solid var(--accent-gold); background:#fcfaf5; color:var(--accent-gold); padding:0.5rem 1rem; border-radius:4px; font-weight:500;">1</button>
+                    <button
+                        style="border:1px solid var(--border-light); background:white; padding:0.5rem 1rem; border-radius:4px;">2</button>
+                    <button
+                        style="border:1px solid var(--border-light); background:white; padding:0.5rem 1rem; border-radius:4px;">...</button>
+                    <button
+                        style="border:1px solid var(--border-light); background:white; padding:0.5rem 0.8rem; border-radius:4px;"><i
+                            class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">The Culinary Canvas</div>
+                <p>Exceptional dining delivered to your doorstep. Experience the art of food with every meal.</p>
+            </div>
+            <div class="footer-links">
+                <h4>QUIK LINKS</h4>
+                <ul>
+                    <li><a href="/">Menu</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>CONTACT US</h4>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot" style="margin-right:0.5rem; color:var(--accent-gold)"></i>
+                        123 Gourmet Avenue, Food City</li>
+                    <li><i class="fa-solid fa-phone" style="margin-right:0.5rem; color:var(--accent-gold)"></i> (555)
+                        123-4567</li>
+                    <li><i class="fa-solid fa-envelope" style="margin-right:0.5rem; color:var(--accent-gold)"></i>
+                        hello@culinarycanvas.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 The Culinary Canvas. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

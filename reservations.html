@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Culinary Canvas | Reservations</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/src/style.css" />
+    <style>
+        .reservation-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 4rem 2rem;
+        }
+
+        .reservation-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .reservation-form-card {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .form-control {
+            padding: 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            background: #fdfdfd;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-gold);
+        }
+
+        #success-message {
+            display: none;
+            background: #fdfaf3;
+            border: 1px solid var(--accent-gold);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <main class="container reservation-container">
+
+        <div>
+            <img src="https://images.unsplash.com/photo-1514361892635-6b07e31e75f3?q=80&w=2000&auto=format&fit=crop"
+                alt="Fine Dining Restaurant Interior" class="reservation-image">
+        </div>
+
+        <div>
+            <h1 style="font-family:var(--font-heading); font-size:3rem; margin-bottom:1rem;">Reserve a Table</h1>
+            <p style="color:var(--text-light); margin-bottom: 3rem; font-size: 1.1rem; line-height: 1.6;">Join us for an
+                unforgettable culinary experience. Please book in advance to ensure availability.</p>
+
+            <div class="reservation-form-card" id="booking-form-wrapper">
+                <form id="reservation-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <select class="form-control" required>
+                                <option value="" disabled selected>Select a time</option>
+                                <option>17:00 (5:00 PM)</option>
+                                <option>18:00 (6:00 PM)</option>
+                                <option>19:00 (7:00 PM)</option>
+                                <option>20:00 (8:00 PM)</option>
+                                <option>21:00 (9:00 PM)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Party Size</label>
+                            <select class="form-control" required>
+                                <option value="" disabled selected>Number of guests</option>
+                                <option>1 Person</option>
+                                <option>2 People</option>
+                                <option>3 People</option>
+                                <option>4 People</option>
+                                <option>5+ People</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 2rem;">
+                        <label>Special Requests (Optional)</label>
+                        <textarea class="form-control" placeholder="Anniversary, dietary restrictions, etc."
+                            style="height: 100px; resize: none;"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary"
+                        style="width: 100%; font-size: 1.1rem; padding: 1rem;">Confirm Reservation</button>
+                </form>
+            </div>
+
+            <div id="success-message">
+                <div style="color:var(--accent-gold); font-size:3rem; margin-bottom:1rem;"><i
+                        class="fa-solid fa-circle-check"></i></div>
+                <h2 style="font-family:var(--font-heading); font-size:2rem; margin-bottom:0.5rem;">Table Reserved!</h2>
+                <p style="color:var(--text-light);">We look forward to serving you. A confirmation email has been sent.
+                </p>
+                <button onclick="window.location.reload()" class="btn-outline" style="margin-top: 1.5rem;">Book Another
+                    Table</button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Script for Reservations logic directly via module/regular logic -->
+    <script type="module" src="/src/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('reservation-form');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    document.getElementById('booking-form-wrapper').style.display = 'none';
+                    document.getElementById('success-message').style.display = 'block';
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

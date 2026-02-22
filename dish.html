@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Culinary Canvas | Dish Detail</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+    <!-- Header Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <main class="container dish-container"
+        style="padding: 2rem; display: grid; grid-template-columns: 1fr 400px; gap: 3rem; align-items: start;">
+
+        <!-- Left Side: Image & Description -->
+        <div class="dish-left">
+            <a href="/" class="back-link"
+                style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem; color:var(--text-light)">
+                <i class="fa-solid fa-arrow-left"></i> Back to Menu
+            </a>
+
+            <div class="dish-image-wrapper" style="position:relative; margin-bottom: 2rem;">
+                <img id="detail-img" src="" alt="Dish image"
+                    style="width:100%; height:500px; object-fit:cover; border-radius:12px; box-shadow:var(--shadow);">
+                <span id="detail-tag"
+                    style="position:absolute; bottom:20px; left:20px; background:var(--accent-gold); color:white; padding:0.4rem 1rem; border-radius:4px; font-size:0.8rem; font-weight:600; text-transform:uppercase;">SIGNATURE
+                    DISH</span>
+            </div>
+
+            <div class="dish-description-card"
+                style="background:var(--bg-card); padding:2rem; border-radius:12px; box-shadow:var(--shadow);">
+                <h3 style="font-family:var(--font-heading); font-size:1.5rem; margin-bottom:1rem;">Description</h3>
+                <p id="detail-desc" style="color:var(--text-light); line-height:1.7; margin-bottom:1.5rem;"></p>
+                <div class="dietary-tags" style="display:flex; gap:1.5rem; color:var(--text-light); font-size:0.9rem;">
+                    <span id="detail-cal"><i class="fa-solid fa-fire" style="color:var(--accent-gold)"></i> 480
+                        cal</span>
+                    <span><i class="fa-solid fa-leaf" style="color:var(--accent-gold)"></i> Gluten Free</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Options Pane -->
+        <div class="dish-options-card"
+            style="background:var(--bg-card); padding:2rem; border-radius:12px; box-shadow:var(--shadow); position:sticky; top:100px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem;">
+                <h1 id="detail-name" style="font-size:2rem; font-family:var(--font-heading);">Pan-seared Chilean Sea
+                    Bass</h1>
+                <h2 id="detail-price"
+                    style="color:var(--accent-gold); font-family:var(--font-heading); font-size:1.8rem;">$48.00</h2>
+            </div>
+            <p style="color:var(--text-light); font-size:0.9rem; margin-bottom:2rem;" id="detail-minidesc">Saffron
+                risotto, grilled asparagus, lemon butter sauce.</p>
+
+            <!-- Extra Sides Option -->
+            <div class="option-group" style="margin-bottom:2rem;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:1rem;">
+                    <h4 style="font-family:var(--font-heading); font-size:1.1rem;">Choose your side</h4>
+                    <span
+                        style="font-size:0.8rem; background:#f0f0f0; padding:0.2rem 0.5rem; border-radius:4px;">Required</span>
+                </div>
+
+                <label class="option-item"
+                    style="display:flex; justify-content:space-between; padding:1rem; border:1px solid var(--accent-gold); border-radius:8px; margin-bottom:0.5rem; background:var(--bg-color);">
+                    <div style="display:flex; align-items:center; gap:0.8rem;">
+                        <input type="radio" name="side" checked style="accent-color:var(--accent-gold);">
+                        <span>Standard Asparagus</span>
+                    </div>
+                    <span style="color:var(--text-light)">Included</span>
+                </label>
+                <label class="option-item"
+                    style="display:flex; justify-content:space-between; padding:1rem; border:1px solid var(--border-light); border-radius:8px; margin-bottom:0.5rem;">
+                    <div style="display:flex; align-items:center; gap:0.8rem;">
+                        <input type="radio" name="side" style="accent-color:var(--accent-gold);">
+                        <span>Extra Asparagus</span>
+                    </div>
+                    <span style="color:var(--accent-gold)">+$4.00</span>
+                </label>
+                <label class="option-item"
+                    style="display:flex; justify-content:space-between; padding:1rem; border:1px solid var(--border-light); border-radius:8px; margin-bottom:0.5rem;">
+                    <div style="display:flex; align-items:center; gap:0.8rem;">
+                        <input type="radio" name="side" style="accent-color:var(--accent-gold);">
+                        <span>Truffle Mash Potato</span>
+                    </div>
+                    <span style="color:var(--accent-gold)">+$6.00</span>
+                </label>
+            </div>
+
+            <!-- Notes -->
+            <div class="option-group" style="margin-bottom:2rem;">
+                <h4 style="font-family:var(--font-heading); font-size:1.1rem; margin-bottom:1rem;">Special Instructions
+                </h4>
+                <textarea placeholder="Allergies, preferences, or dietary restrictions..."
+                    style="width:100%; padding:1rem; border:1px solid var(--border-light); border-radius:8px; font-family:var(--font-body); resize:vertical; min-height:80px;"></textarea>
+            </div>
+
+            <!-- Add to order -->
+            <div
+                style="display:flex; gap:1rem; border-top:1px solid var(--border-light); padding-top:1.5rem; align-items:center;">
+                <div
+                    style="display:flex; align-items:center; border:1px solid var(--border-light); border-radius:8px; overflow:hidden;">
+                    <button id="qty-minus"
+                        style="padding:0.8rem 1rem; border:none; background:transparent; font-size:1.2rem;">-</button>
+                    <span id="qty-val" style="padding:0.8rem 1rem; font-weight:600;">1</span>
+                    <button id="qty-plus"
+                        style="padding:0.8rem 1rem; border:none; background:transparent; font-size:1.2rem;">+</button>
+                </div>
+                <button id="add-to-order-btn" class="btn-primary"
+                    style="flex:1; display:flex; justify-content:space-between; align-items:center;">
+                    <span>Add to Order</span>
+                    <span id="order-total-price">$48.00</span>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

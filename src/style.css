@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-body: "Manrope", sans-serif;
+  --font-heading: "Cormorant Garamond", serif;
+
+  --color-bg-color: #FAFAFA;
+  /* Off-white, stark and clean */
+  --color-bg-card: #FFFFFF;
+  --color-text-dark: #0A0A0A;
+  /* Ink black */
+  --color-text-light: #737373;
+  /* Refined gray for readable contrast */
+  --color-accent-gold: #D4AF37;
+  /* Metallic Champagne Gold */
+  --color-accent-gold-hover: #AA8B2B;
+  --color-border-light: #E5E5E5;
+
+  --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+  /* Ethereal, diffuse drop shadow */
+  --shadow-float: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+}
+
+@layer base {
+  body {
+    @apply font-body bg-bg-color text-text-dark leading-relaxed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-semibold text-text-dark;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-text-dark text-white px-8 py-4 rounded-none font-medium text-sm tracking-widest uppercase hover:bg-accent-gold border border-text-dark hover:border-accent-gold transition-all duration-300;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-text-dark border-b border-text-dark px-0 py-2 rounded-none font-medium text-sm tracking-widest uppercase transition-all duration-300 hover:text-accent-gold hover:border-accent-gold;
+  }
+
+  .container {
+    @apply max-w-[1400px] mx-auto px-6 md:px-12;
+  }
+}
+
+/* Custom Animations */
+.header.scrolled {
+  background-color: rgba(251, 249, 244, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.toast-slide-in {
+  animation: slideInRight 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.toast-slide-out {
+  animation: slideOutRight 0.3s ease forwards;
+}
